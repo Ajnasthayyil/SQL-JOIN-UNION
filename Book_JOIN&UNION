@@ -1,0 +1,87 @@
+CREATE DATABASE BKS_JOIN
+USE BKS_JOIN
+GO
+
+CREATE TABLE Authr(Author_ID INT IDENTITY(1,1)PRIMARY KEY,
+					Author_Name VARCHAR(100) NOT NULL UNIQUE);
+
+
+CREATE TABLE Publishr(
+			Publisher_ID INT IDENTITY(1,1) PRIMARY KEY,
+			Publisher_Name VARCHAR(100) NOT NULL UNIQUE);
+
+CREATE TABLE Bks(
+			Book_ID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+			Book_Title VARCHAR(100) NOT NULL,
+			Author_ID INT NOT NULL,
+			Publisher_ID INT NOT NULL,
+			Publication_Year INT NOT NULL,
+
+			CONSTRAINT FK_Book_Author
+				FOREIGN KEY (Author_ID)
+				REFERENCES Authr(Author_ID)
+				ON UPDATE CASCADE
+				ON DELETE CASCADE,
+
+			CONSTRAINT FK_Book_Publisher
+				FOREIGN KEY (Publisher_ID)
+				REFERENCES Publishr(Publisher_ID)
+				ON UPDATE CASCADE
+				ON DELETE CASCADE
+);
+
+INSERT INTO Authr(Author_Name) VALUES ('Ajnas'),('Anfas');
+
+INSERT INTO Publishr(Publisher_Name) VALUES ('Majid'), ('Shafi');
+
+INSERT INTO Bks ( Book_Title,Author_ID,Publisher_ID,Publication_Year) 
+				VALUES ('Erroril Theerthoru Lokham', 1,2,2020),
+						('Bridgeon stories', 1,1,2025),
+						('Failure is the key of Success',2,2,2025);
+select * from Authr;
+select * from Authr;
+select * from Publishr;
+
+select B.Book_Title,
+		A.Author_Name,
+		P.Publisher_Name
+
+from  Bks B
+inner join Authr A ON B.Author_ID=A.Author_ID
+inner join Publishr P ON B.Publisher_ID = P.Publisher_ID;
+
+select B.Book_Title,
+		A.Author_Name,
+		P.Publisher_Name
+
+		from Bks B 
+		left join Authr A ON B.Author_ID = A.Author_ID
+		left join Publishr P ON B.Publisher_ID = P.Publisher_ID;
+
+select B.Book_Title, A.Author_Name
+		From Bks B
+		Right join Authr A ON B.Author_ID = A.Author_ID;
+
+select B.Book_Title, A.Author_Name
+		From Bks B 
+		full outer join Authr A ON B.Author_ID= A.Author_ID;
+
+delete from Authr where Author_ID = 2;
+
+select * from Authr;
+
+update Publishr
+set Publisher_Name = 'Ajnas'
+where Publisher_ID = 1;
+
+select * from Publishr;
+
+select Author_Name AS Name From Authr
+union
+select Publisher_Name From Publishr;
+
+
+
+select Author_Name AS Name From Authr
+union all
+select Publisher_Name From Publishr;
